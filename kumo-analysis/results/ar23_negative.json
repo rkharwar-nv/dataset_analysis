@@ -1,0 +1,158 @@
+{
+  "task": {
+    "name": "review_negative",
+    "kind": "classification",
+    "entity": "review_event",
+    "definition": "rating <= 2 stars",
+    "context_pool": "reviews written in 2021",
+    "query_pool": "reviews written 2022-01-01 to 2023-09",
+    "query_pool_rows": 75986
+  },
+  "relational_tables": {
+    "product": {
+      "table": "product",
+      "rows": 112565,
+      "columns": 6
+    },
+    "review_event": {
+      "table": "review_event",
+      "rows": 701528,
+      "columns": 5
+    },
+    "review_rating": {
+      "table": "review_rating",
+      "rows": 701528,
+      "columns": 4
+    }
+  },
+  "models": {
+    "Kumo Relational (ctx=3000)": {
+      "auroc": 0.6693342210386153,
+      "auroc_ci": [
+        0.6571761705776584,
+        0.68338261445837
+      ],
+      "auprc": 0.3963498600703009,
+      "base_rate": 0.249,
+      "n": 10000
+    },
+    "LightGBM + product rating history": {
+      "auroc": 0.6861727870202514,
+      "auroc_ci": [
+        0.6737188386399229,
+        0.6992250281585487
+      ],
+      "auprc": 0.4235994297368727,
+      "base_rate": 0.249,
+      "n": 10000
+    },
+    "Product's past negative share": {
+      "auroc": 0.6532138139776148,
+      "auroc_ci": [
+        0.6409596442645281,
+        0.6636804485047664
+      ],
+      "auprc": 0.37954234143365484,
+      "base_rate": 0.249,
+      "n": 10000
+    }
+  },
+  "manifests": {
+    "Kumo Relational (ctx=3000)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 4,
+      "bytes_per_call_max": 14583603,
+      "bytes_total": 52610481,
+      "first_call": {
+        "bytes": 14321592,
+        "context_rows": {
+          "instance_table": 3000,
+          "product": 3000,
+          "review_event": 49469,
+          "review_rating": 46768
+        },
+        "predict_rows": {
+          "instance_table": 3000,
+          "product": 3000,
+          "review_event": 60626,
+          "review_rating": 58167
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "classification",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "class_shuffle": false
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "categorical"
+        },
+        "product": {
+          "instance_id": "ID",
+          "parent_asin": null,
+          "price": "numerical",
+          "store": "categorical",
+          "n_features": "numerical",
+          "desc_len": "numerical",
+          "title_len": "numerical"
+        },
+        "review_event": {
+          "instance_id": "ID",
+          "review_id": null,
+          "parent_asin": "ID",
+          "ts": "timestamp",
+          "verified_purchase": "numerical"
+        },
+        "review_rating": {
+          "instance_id": "ID",
+          "rating_id": null,
+          "parent_asin": "ID",
+          "rating": "numerical",
+          "known_at": "timestamp"
+        }
+      },
+      "prepare_s": 7.5,
+      "api_s": 31.5,
+      "rows_per_call": 3000,
+      "labeled_examples": 3000,
+      "rows_scored": 10000,
+      "num_neighbors": [
+        1,
+        48
+      ],
+      "leakage_guard": "ratings become visible one day after the review, so the entity's own rating is never in its context"
+    }
+  },
+  "lightgbm_setup": {
+    "train_rows": 100000,
+    "features": [
+      "verified_purchase",
+      "n_30d",
+      "neg_30d",
+      "n_90d",
+      "neg_90d",
+      "n_365d",
+      "neg_365d",
+      "n_all",
+      "rating_mean",
+      "neg_all",
+      "days_since_last",
+      "days_since_first",
+      "price",
+      "store",
+      "n_features",
+      "desc_len",
+      "title_len"
+    ]
+  },
+  "complete": true,
+  "peak_rss_gb": 1.53
+}

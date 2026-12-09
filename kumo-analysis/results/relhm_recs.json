@@ -1,0 +1,170 @@
+{
+  "task": {
+    "name": "top12_recommendations",
+    "kind": "pairs table, binary classification per candidate",
+    "query_customers": 200,
+    "candidate_pairs_scored": 22476,
+    "candidates_per_customer_mean": 112.38,
+    "candidate_recall_ceiling": 0.365,
+    "context_pairs": 1000,
+    "context_positive_share": 0.25,
+    "context_customers": 600,
+    "pair_features": [
+      "pair_n",
+      "pair_days_since",
+      "pop_rank_7d",
+      "pop_n_7d"
+    ]
+  },
+  "relational_tables": {
+    "pair": {
+      "table": "pair",
+      "rows": 23476,
+      "columns": 8
+    },
+    "customer": {
+      "table": "customer",
+      "rows": 1371980,
+      "columns": 6
+    },
+    "article": {
+      "table": "article",
+      "rows": 105542,
+      "columns": 23
+    },
+    "transactions": {
+      "table": "transactions",
+      "rows": 8291435,
+      "columns": 6
+    }
+  },
+  "models": {
+    "Kumo Relational (pairs table)": {
+      "map@12": 0.008666991341991342,
+      "recall@12": 0.03680357142857143,
+      "customers_with_purchase": 200
+    },
+    "LightGBM on pair features (67,644 pairs)": {
+      "map@12": 0.01968419312169312,
+      "recall@12": 0.04251388888888888,
+      "customers_with_purchase": 200
+    },
+    "Popularity, last 7 days": {
+      "map@12": 0.00527660533910534,
+      "recall@12": 0.02011904761904762,
+      "customers_with_purchase": 200
+    },
+    "Repurchase, then popularity": {
+      "map@12": 0.038528679653679655,
+      "recall@12": 0.06985959383753501,
+      "customers_with_purchase": 200
+    }
+  },
+  "manifests": {
+    "Kumo Relational (pairs table)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 6,
+      "bytes_per_call_max": 20045389,
+      "bytes_total": 110446305,
+      "first_call": {
+        "bytes": 17824236,
+        "context_rows": {
+          "instance_table": 1000,
+          "pair": 9584,
+          "customer": 1000,
+          "article": 1000,
+          "transactions": 22181
+        },
+        "predict_rows": {
+          "instance_table": 4000,
+          "pair": 71558,
+          "customer": 4000,
+          "article": 4000,
+          "transactions": 92397
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "classification",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "class_shuffle": false
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "categorical"
+        },
+        "pair": {
+          "instance_id": "ID",
+          "pair_id": null,
+          "customer_id": "ID",
+          "article_id": "ID",
+          "anchor": "timestamp",
+          "pair_n": "numerical",
+          "pair_days_since": "numerical",
+          "pop_rank_7d": "numerical",
+          "pop_n_7d": "numerical"
+        },
+        "customer": {
+          "instance_id": "ID",
+          "customer_id": null,
+          "FN": "numerical",
+          "Active": "numerical",
+          "club_member_status": "categorical",
+          "fashion_news_frequency": "categorical",
+          "age": "numerical"
+        },
+        "article": {
+          "instance_id": "ID",
+          "article_id": null,
+          "product_code": "numerical",
+          "product_type_no": "numerical",
+          "product_group_name": "categorical",
+          "graphical_appearance_no": "numerical",
+          "graphical_appearance_name": "categorical",
+          "colour_group_code": "numerical",
+          "colour_group_name": "categorical",
+          "perceived_colour_value_id": "numerical",
+          "perceived_colour_value_name": "categorical",
+          "perceived_colour_master_id": "numerical",
+          "perceived_colour_master_name": "categorical",
+          "department_no": "numerical",
+          "index_code": "categorical",
+          "index_name": "categorical",
+          "index_group_no": "numerical",
+          "index_group_name": "categorical",
+          "section_no": "numerical",
+          "section_name": "categorical",
+          "garment_group_no": "numerical",
+          "garment_group_name": "categorical"
+        },
+        "transactions": {
+          "instance_id": "ID",
+          "tx_id": null,
+          "customer_id": "ID",
+          "article_id": "ID",
+          "t_dat": "timestamp",
+          "price": "numerical",
+          "sales_channel_id": "numerical"
+        }
+      },
+      "prepare_s": 17.6,
+      "api_s": 62.2,
+      "rows_per_call": 4000,
+      "labeled_examples": 1000,
+      "rows_scored": 22476,
+      "num_neighbors": [
+        1,
+        12
+      ]
+    }
+  },
+  "complete": true,
+  "peak_rss_gb": 4.79
+}

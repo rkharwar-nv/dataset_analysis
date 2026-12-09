@@ -1,0 +1,82 @@
+{
+  "task": "Recover hourly sales hidden by a stockout (evening hours masked on fully in-stock days)",
+  "n_masked_hours": 10072,
+  "n_masked_days": 1989,
+  "n_train_examples": 59583,
+  "manifests": {
+    "Kumo Tabular": {
+      "model": "Kumo Tabular, hosted NIM nvidia/kumo-tabular",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-tabular/predictions",
+      "n_calls": 2,
+      "context_rows": 10000,
+      "predict_rows": 8000,
+      "n_feature_columns": 22,
+      "bytes_per_call_max": 2377066,
+      "bytes_measured": "estimate: JSON array encoding of the context and query frames",
+      "columns_sent": {
+        "city_id": "str",
+        "store_id": "str",
+        "management_group_id": "str",
+        "first_category_id": "str",
+        "second_category_id": "str",
+        "third_category_id": "str",
+        "product_id": "str",
+        "hour": "int64",
+        "cutoff_hour": "int64",
+        "pre_sales": "float64",
+        "pre_share": "float64",
+        "hour_share": "float64",
+        "glob_share": "float64",
+        "dow": "int32",
+        "discount": "float64",
+        "holiday_flag": "int32",
+        "activity_flag": "int32",
+        "precpt": "float64",
+        "avg_temperature": "float64",
+        "avg_humidity": "float64",
+        "avg_wind_level": "float64",
+        "profile_estimate": "float64"
+      },
+      "api_s": 7.4,
+      "rows_scored": 10072,
+      "task": "regression",
+      "labeled_examples": 10000,
+      "labeled_examples_from": "synthetic evening masks on 4,000 other series"
+    }
+  },
+  "models": {
+    "Observed (censored, no correction)": {
+      "wape_block": 1.0,
+      "bias_block": -1.0,
+      "wape_hour": 1.0
+    },
+    "Hourly-profile scaling": {
+      "wape_block": 0.6236273766648455,
+      "bias_block": -0.0521013100014166,
+      "wape_hour": 1.0573086006104089
+    },
+    "LightGBM": {
+      "wape_block": 0.598514280405472,
+      "bias_block": -0.008597340807307974,
+      "wape_hour": 1.0845753494352823
+    },
+    "Kumo Tabular": {
+      "wape_block": 0.5610678309781517,
+      "bias_block": -0.030786770961034708,
+      "wape_hour": 1.0731048717986194
+    }
+  },
+  "real_stockouts": {
+    "n_stockout_days": 2000,
+    "n_stockout_hours": 14597,
+    "observed_sales_on_those_days": 1886.04,
+    "kumo_lost_sales": 2368.6091266956746,
+    "lgbm_lost_sales": 866.0882945693478,
+    "profile_lost_sales": 994.1247351714865,
+    "kumo_lost_share_of_observed": 1.2558636755825299,
+    "lgbm_lost_share_of_observed": 0.4592099290414561,
+    "profile_lost_share_of_observed": 0.5270963156515697
+  },
+  "complete": true,
+  "peak_rss_gb": 7.48
+}

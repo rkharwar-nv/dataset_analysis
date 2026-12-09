@@ -1,0 +1,254 @@
+{
+  "task": "rel-amazon/user-ltv",
+  "task_definition": "Total price of products a customer reviews in the next 3 months.",
+  "kind": "regression",
+  "metric": "MAE",
+  "split": {
+    "train_rows": 4708383,
+    "val_rows": 409792,
+    "test_rows": 351885,
+    "train_span": [
+      "2008-01-10",
+      "2015-07-02"
+    ],
+    "test_anchor": "2016-01-01",
+    "test_sample_rows": 10000,
+    "test_sample_seed": 0
+  },
+  "published_full_test": {
+    "Global median": 16.783,
+    "LightGBM": 16.783,
+    "RDL (GNN)": 14.313
+  },
+  "dataset_profile": {
+    "tables": [
+      {
+        "table": "review",
+        "rows": 20862040,
+        "columns": 5,
+        "disk_mb": 7201.7,
+        "time_span": [
+          "2008-01-01",
+          "2018-09-28"
+        ],
+        "rows_in_source": 20862040,
+        "columns_in_source": 7
+      },
+      {
+        "table": "product",
+        "rows": 506012,
+        "columns": 2,
+        "disk_mb": 206.2,
+        "rows_in_source": 506012,
+        "columns_in_source": 6
+      },
+      {
+        "table": "customer",
+        "rows": 1850193,
+        "columns": 1,
+        "disk_mb": 27.1,
+        "rows_in_source": 1850193,
+        "columns_in_source": 2
+      }
+    ],
+    "columns_dropped": {
+      "review": [
+        "review_text",
+        "summary"
+      ],
+      "product": [
+        "brand",
+        "category",
+        "description",
+        "title"
+      ],
+      "customer": [
+        "customer_name"
+      ]
+    },
+    "relationships": [
+      "review.customer_id -> customer",
+      "review.product_id -> product"
+    ],
+    "max_history_years": null
+  },
+  "models": {
+    "Kumo Relational (ctx=5000)": {
+      "mae": 14.861849278705597,
+      "mae_ci": [
+        14.077497112330343,
+        15.682753762687684
+      ],
+      "rmse": 46.57516645311533,
+      "wape": 0.943422350938493,
+      "spearman": 0.2498725011583358,
+      "n": 10000
+    },
+    "Global median (train)": {
+      "mae": 15.753124,
+      "mae_ci": [
+        14.886707350000002,
+        16.604980575
+      ],
+      "rmse": 49.53800243247602,
+      "wape": 1.0,
+      "spearman": NaN,
+      "n": 10000
+    },
+    "Global mean (train)": {
+      "mae": 21.47150968019212,
+      "mae_ci": [
+        20.749488539381755,
+        22.30801299763113
+      ],
+      "rmse": 46.982163429190194,
+      "wape": 1.3630001058959558,
+      "spearman": NaN,
+      "n": 10000
+    },
+    "LightGBM + RFM features": {
+      "mae": 13.182123470788179,
+      "mae_ci": [
+        12.438038903475547,
+        13.763532728728302
+      ],
+      "rmse": 38.80452070643746,
+      "wape": 0.8367942428935479,
+      "spearman": 0.30864768599773973,
+      "n": 10000
+    }
+  },
+  "manifests": {
+    "Kumo Relational (ctx=5000)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 3,
+      "bytes_per_call_max": 10728108,
+      "bytes_total": 29726509,
+      "first_call": {
+        "bytes": 10728108,
+        "context_rows": {
+          "instance_table": 5000,
+          "review": 62430,
+          "product": 62223,
+          "customer": 5000
+        },
+        "predict_rows": {
+          "instance_table": 4000,
+          "review": 44453,
+          "product": 44198,
+          "customer": 4000
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "regression",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "target_transforms": [
+          "quantile"
+        ],
+        "output_type": "median"
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "numerical"
+        },
+        "review": {
+          "instance_id": "ID",
+          "__node_id": "ID",
+          "review_time": "timestamp",
+          "customer_id": "ID",
+          "product_id": "ID",
+          "rating": "numerical",
+          "verified": "categorical"
+        },
+        "product": {
+          "instance_id": "ID",
+          "product_id": null,
+          "price": "numerical"
+        },
+        "customer": {
+          "instance_id": "ID",
+          "customer_id": null
+        }
+      },
+      "prepare_s": 44.5,
+      "api_s": 20.5,
+      "rows_per_call": 4000,
+      "labeled_examples": 5000,
+      "rows_scored": 10000,
+      "num_neighbors": "client default (2 hops)",
+      "labeled_examples_span": [
+        "2015-10-01",
+        "2015-10-01"
+      ],
+      "labeled_examples_target": {
+        "mean": 14.992944000000003,
+        "median": 0.0
+      }
+    }
+  },
+  "kumo_done": true,
+  "kumo_peak_rss_gb": 6.57,
+  "lightgbm_setup": {
+    "train_rows": 300000,
+    "train_anchors": [
+      "2014-01-02",
+      "2014-04-03",
+      "2014-07-03",
+      "2014-10-02",
+      "2015-01-01",
+      "2015-04-02",
+      "2015-07-02",
+      "2015-10-01"
+    ],
+    "n_features": 23,
+    "features": [
+      "cnt_7d",
+      "sum_rating_7d",
+      "mean_rating_7d",
+      "sum_price_7d",
+      "mean_price_7d",
+      "cnt_30d",
+      "sum_rating_30d",
+      "mean_rating_30d",
+      "sum_price_30d",
+      "mean_price_30d",
+      "cnt_90d",
+      "sum_rating_90d",
+      "mean_rating_90d",
+      "sum_price_90d",
+      "mean_price_90d",
+      "cnt_365d",
+      "sum_rating_365d",
+      "mean_rating_365d",
+      "sum_price_365d",
+      "mean_price_365d",
+      "cnt_all",
+      "days_since_last",
+      "days_since_first"
+    ],
+    "wall_s": 21.0,
+    "top_features": {
+      "days_since_first": 3616,
+      "cnt_all": 3251,
+      "sum_price_30d": 2318,
+      "sum_price_365d": 2064,
+      "sum_price_90d": 2055,
+      "days_since_last": 2054,
+      "cnt_365d": 2049,
+      "mean_price_365d": 1808,
+      "mean_price_30d": 1493,
+      "mean_price_90d": 1455
+    }
+  },
+  "baseline_done": true,
+  "complete": true,
+  "peak_rss_gb": 3.05
+}

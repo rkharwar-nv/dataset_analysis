@@ -1,0 +1,28 @@
+{
+  "dataset_profile": {
+    "source": "Taobao-MM (Alibaba, arXiv 2512.07216): 8.79M users, 35.4M items, 99M labelled impressions",
+    "train_samples_rows": 76015123,
+    "test_samples_rows": 22979465,
+    "test_users": 2063682,
+    "users_sampled": 40000,
+    "impressions_sampled": {
+      "table": "impressions (test period, sampled users)",
+      "rows": 447761,
+      "columns": 4
+    },
+    "history_rows": {
+      "table": "history (train period)",
+      "rows": 14152431,
+      "columns": 3
+    },
+    "history_note": "all train impressions of sampled users + up to 100 other-user train impressions per item",
+    "items": {
+      "table": "items",
+      "rows": 296076,
+      "columns": 4
+    },
+    "not_used": "user demographics + 1,000-item behaviour sequences, SCL multimodal embeddings (not downloaded)"
+  },
+  "complete": true,
+  "peak_rss_gb": 4.81
+}

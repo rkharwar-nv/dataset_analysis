@@ -1,0 +1,226 @@
+{
+  "task": "rel-amazon/item-churn",
+  "task_definition": "Product receives no review in the next 3 months.",
+  "kind": "binary_classification",
+  "metric": "AUROC",
+  "split": {
+    "train_rows": 2536014,
+    "val_rows": 177689,
+    "test_rows": 166842,
+    "train_span": [
+      "2008-01-10",
+      "2015-07-02"
+    ],
+    "test_anchor": "2016-01-01",
+    "test_sample_rows": 10000,
+    "test_sample_seed": 0
+  },
+  "published_full_test": {
+    "LightGBM": 62.54,
+    "RDL (GNN)": 82.81
+  },
+  "dataset_profile": {
+    "tables": [
+      {
+        "table": "review",
+        "rows": 20862040,
+        "columns": 5,
+        "disk_mb": 7201.7,
+        "time_span": [
+          "2008-01-01",
+          "2018-09-28"
+        ],
+        "rows_in_source": 20862040,
+        "columns_in_source": 7
+      },
+      {
+        "table": "product",
+        "rows": 506012,
+        "columns": 2,
+        "disk_mb": 206.2,
+        "rows_in_source": 506012,
+        "columns_in_source": 6
+      },
+      {
+        "table": "customer",
+        "rows": 1850193,
+        "columns": 1,
+        "disk_mb": 27.1,
+        "rows_in_source": 1850193,
+        "columns_in_source": 2
+      }
+    ],
+    "columns_dropped": {
+      "review": [
+        "review_text",
+        "summary"
+      ],
+      "product": [
+        "brand",
+        "category",
+        "description",
+        "title"
+      ],
+      "customer": [
+        "customer_name"
+      ]
+    },
+    "relationships": [
+      "review.customer_id -> customer",
+      "review.product_id -> product"
+    ],
+    "max_history_years": null
+  },
+  "models": {
+    "Kumo Relational (ctx=5000)": {
+      "auroc": 0.7519892868022473,
+      "auroc_ci": [
+        0.7433631308823925,
+        0.7609673386044247
+      ],
+      "auprc": 0.5963962945935587,
+      "base_rate": 0.3664,
+      "n": 10000
+    },
+    "LightGBM + RFM features": {
+      "auroc": 0.8199121571886993,
+      "auroc_ci": [
+        0.8116926560462323,
+        0.8285725156917434
+      ],
+      "auprc": 0.6942225278188398,
+      "base_rate": 0.3664,
+      "n": 10000
+    }
+  },
+  "manifests": {
+    "Kumo Relational (ctx=5000)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 3,
+      "bytes_per_call_max": 21314542,
+      "bytes_total": 58547417,
+      "first_call": {
+        "bytes": 21314542,
+        "context_rows": {
+          "instance_table": 5000,
+          "review": 117044,
+          "product": 5000,
+          "customer": 116618
+        },
+        "predict_rows": {
+          "instance_table": 4000,
+          "review": 113431,
+          "product": 4000,
+          "customer": 112907
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "classification",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "class_shuffle": false
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "categorical"
+        },
+        "review": {
+          "instance_id": "ID",
+          "__node_id": "ID",
+          "review_time": "timestamp",
+          "customer_id": "ID",
+          "product_id": "ID",
+          "rating": "numerical",
+          "verified": "categorical"
+        },
+        "product": {
+          "instance_id": "ID",
+          "product_id": null,
+          "price": "numerical"
+        },
+        "customer": {
+          "instance_id": "ID",
+          "customer_id": null
+        }
+      },
+      "prepare_s": 39.9,
+      "api_s": 34.2,
+      "rows_per_call": 4000,
+      "labeled_examples": 5000,
+      "rows_scored": 10000,
+      "num_neighbors": "client default (2 hops)",
+      "labeled_examples_span": [
+        "2015-10-01",
+        "2015-10-01"
+      ],
+      "labeled_examples_target": {
+        "positive_rate": 0.4
+      }
+    }
+  },
+  "kumo_done": true,
+  "kumo_peak_rss_gb": 6.52,
+  "lightgbm_setup": {
+    "train_rows": 300000,
+    "train_anchors": [
+      "2014-01-02",
+      "2014-04-03",
+      "2014-07-03",
+      "2014-10-02",
+      "2015-01-01",
+      "2015-04-02",
+      "2015-07-02",
+      "2015-10-01"
+    ],
+    "n_features": 24,
+    "features": [
+      "cnt_7d",
+      "sum_rating_7d",
+      "mean_rating_7d",
+      "sum_price_7d",
+      "mean_price_7d",
+      "cnt_30d",
+      "sum_rating_30d",
+      "mean_rating_30d",
+      "sum_price_30d",
+      "mean_price_30d",
+      "cnt_90d",
+      "sum_rating_90d",
+      "mean_rating_90d",
+      "sum_price_90d",
+      "mean_price_90d",
+      "cnt_365d",
+      "sum_rating_365d",
+      "mean_rating_365d",
+      "sum_price_365d",
+      "mean_price_365d",
+      "cnt_all",
+      "days_since_last",
+      "days_since_first",
+      "price"
+    ],
+    "wall_s": 19.5,
+    "top_features": {
+      "days_since_first": 3979,
+      "cnt_all": 2896,
+      "days_since_last": 2518,
+      "sum_price_365d": 2362,
+      "sum_price_90d": 2220,
+      "mean_rating_365d": 2205,
+      "sum_rating_365d": 2070,
+      "sum_price_30d": 1656,
+      "sum_rating_90d": 1429,
+      "mean_price_90d": 1398
+    }
+  },
+  "baseline_done": true,
+  "complete": true,
+  "peak_rss_gb": 2.6
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_profile": {
+    "source": "McAuley Lab Amazon Reviews 2023, All_Beauty category (one of 33 categories; full corpus 571M reviews)",
+    "reviews_jsonl": {
+      "table": "reviews (All_Beauty)",
+      "rows": 701528,
+      "columns": 13,
+      "disk_mb": 326.6,
+      "time_span": [
+        "2000-11-01",
+        "2023-09-09"
+      ]
+    },
+    "meta": {
+      "table": "product meta",
+      "rows": 112590,
+      "columns": 9,
+      "disk_mb": 59.6
+    },
+    "users": 631986,
+    "reviews_per_user_mean": 1.1100372476605493,
+    "dropped_columns": "review text/title/images (text payload), helpful_vote/average_rating/rating_number (measured at crawl time, would leak the future)"
+  },
+  "complete": true,
+  "peak_rss_gb": 2.85
+}

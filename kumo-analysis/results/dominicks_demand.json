@@ -1,0 +1,99 @@
+{
+  "task": "Units sold per store-UPC-week at the posted price and promotion, one week ahead",
+  "train_rows": 96829,
+  "test_rows_sampled": 8000,
+  "models": {
+    "Last week's units (naive)": {
+      "wape": 1.1325735764752982,
+      "bias": -0.04445973898237229,
+      "wape_promo_weeks": 0.9208918108607916,
+      "wape_regular_weeks": 1.5562589938730398,
+      "n": 8000,
+      "n_promo": 2195
+    },
+    "Mean of last 8 weeks": {
+      "wape": 1.0511811941437021,
+      "bias": 0.03159125349349174,
+      "wape_promo_weeks": 0.7465772612795957,
+      "wape_regular_weeks": 1.660852244750616,
+      "n": 8000,
+      "n_promo": 2195
+    },
+    "LightGBM (Poisson, all train rows)": {
+      "wape": 0.5429410747585065,
+      "bias": -0.35434127781749153,
+      "wape_promo_weeks": 0.6107092001110336,
+      "wape_regular_weeks": 0.407301774921335,
+      "n": 8000,
+      "n_promo": 2195
+    },
+    "Log-log ridge, store-UPC fixed effects": {
+      "wape": 0.6120604000395907,
+      "bias": -0.4851554241798686,
+      "wape_promo_weeks": 0.6766328820307275,
+      "wape_regular_weeks": 0.48281724626391187,
+      "n": 8000,
+      "n_promo": 2195
+    },
+    "Kumo Tabular (10k context rows)": {
+      "wape": 0.5633849914897759,
+      "bias": -0.3502433654546685,
+      "wape_promo_weeks": 0.6221434442847469,
+      "wape_regular_weeks": 0.4457787369982144,
+      "n": 8000,
+      "n_promo": 2195
+    }
+  },
+  "manifests": {
+    "Kumo Tabular (10k context rows)": {
+      "model": "Kumo Tabular, hosted NIM nvidia/kumo-tabular",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-tabular/predictions",
+      "n_calls": 1,
+      "context_rows": 10000,
+      "predict_rows": 8000,
+      "n_feature_columns": 24,
+      "bytes_per_call_max": 3713317,
+      "bytes_measured": "estimate: JSON array encoding of the context and query frames",
+      "columns_sent": {
+        "STORE": "str",
+        "UPC": "str",
+        "brand": "str",
+        "size_oz": "float64",
+        "woy": "int64",
+        "price": "float64",
+        "price_per_oz": "float64",
+        "rel_price": "float64",
+        "promo": "int64",
+        "promo_type": "str",
+        "cat_min_ppo": "float64",
+        "cat_n_promo": "int64",
+        "lag1": "float64",
+        "lag2": "float64",
+        "lag4": "float64",
+        "mean8": "float64",
+        "mean26": "float64",
+        "price_lag1": "float64",
+        "income": "float32",
+        "educ": "float32",
+        "ethnic": "float32",
+        "hsizeavg": "float32",
+        "age60": "float32",
+        "density": "float32"
+      },
+      "api_s": 4.4,
+      "rows_scored": 8000,
+      "task": "regression",
+      "labeled_examples": 10000,
+      "labeled_examples_from": "random store-UPC-weeks, weeks 248-347",
+      "context_window": "10,000 labeled rows with 24 feature columns"
+    }
+  },
+  "loglog_elasticity_by_brand": {
+    "Dominick's (HH)": 1.2405719665844148,
+    "Minute Maid": 0.3380569332164912,
+    "Tree Fresh": 0.08829293804070673,
+    "Tropicana": 0.05589650653800832
+  },
+  "complete": true,
+  "peak_rss_gb": 0.63
+}

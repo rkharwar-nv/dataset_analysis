@@ -1,0 +1,75 @@
+{
+  "task": "12-week-ahead weekly units from origin week 347, 200 store-UPC series",
+  "rows": 2185,
+  "series": 200,
+  "models": {
+    "Mean of last 8 weeks at origin": {
+      "wape": 1.1820175971488165,
+      "bias": 0.5448875552894142,
+      "wape_promo_weeks": 0.662958060254857,
+      "wape_regular_weeks": 1.6528599344365036,
+      "n": 2185,
+      "n_promo": 507
+    },
+    "LightGBM (planned price/promo known)": {
+      "wape": 0.42576575278904033,
+      "bias": -0.12412696635666218,
+      "wape_promo_weeks": 0.45230558649946523,
+      "wape_regular_weeks": 0.401691294182193,
+      "n": 2185,
+      "n_promo": 507
+    },
+    "Kumo Tabular (planned price/promo known)": {
+      "wape": 0.7449861082356622,
+      "bias": 0.42406307920550135,
+      "wape_promo_weeks": 0.6887670153067014,
+      "wape_regular_weeks": 0.7959828190817118,
+      "n": 2185,
+      "n_promo": 507
+    }
+  },
+  "manifests": {
+    "Kumo Tabular (planned price/promo known)": {
+      "model": "Kumo Tabular, hosted NIM nvidia/kumo-tabular",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-tabular/predictions",
+      "n_calls": 1,
+      "context_rows": 10000,
+      "predict_rows": 2185,
+      "n_feature_columns": 23,
+      "bytes_per_call_max": 2409123,
+      "bytes_measured": "estimate: JSON array encoding of the context and query frames",
+      "columns_sent": {
+        "STORE": "str",
+        "UPC": "str",
+        "brand": "str",
+        "size_oz": "float64",
+        "h": "int64",
+        "woy": "int64",
+        "price": "float64",
+        "price_per_oz": "float64",
+        "rel_price": "float64",
+        "promo": "int64",
+        "promo_type": "str",
+        "cat_min_ppo": "float64",
+        "cat_n_promo": "int64",
+        "o_last": "float64",
+        "o_mean8": "float64",
+        "o_mean26": "float64",
+        "o_price": "float64",
+        "income": "float32",
+        "educ": "float32",
+        "ethnic": "float32",
+        "hsizeavg": "float32",
+        "age60": "float32",
+        "density": "float32"
+      },
+      "api_s": 3.2,
+      "rows_scored": 2185,
+      "task": "regression",
+      "labeled_examples": 10000,
+      "labeled_examples_from": "5 earlier 12-week origins on the other series"
+    }
+  },
+  "complete": true,
+  "peak_rss_gb": 0.58
+}

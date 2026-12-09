@@ -1,0 +1,55 @@
+{
+  "dataset_profile": {
+    "tables": [
+      {
+        "table": "movement (store x UPC x week), full category file",
+        "rows": 3048741,
+        "columns": 8,
+        "disk_mb": 212.6,
+        "stores": 93,
+        "upcs": 227,
+        "weeks": [
+          1,
+          399
+        ]
+      },
+      {
+        "table": "upc (product master)",
+        "rows": 228
+      },
+      {
+        "table": "store demographics (demo.dta)",
+        "rows": 107,
+        "columns": 510
+      }
+    ],
+    "subset": {
+      "rows": 363931,
+      "stores": 86,
+      "upcs": 12,
+      "series": 1032,
+      "selection": "12 orange-juice UPCs among the 15 best sellers (fruit punch / Sunny Delight dropped), rows with OK=1 and price>0, stores with demographics",
+      "train_weeks": [
+        248,
+        347
+      ],
+      "test_weeks": [
+        348,
+        399
+      ],
+      "brands": {
+        "Tropicana": 6,
+        "Minute Maid": 3,
+        "Dominick's (HH)": 2,
+        "Tree Fresh": 1
+      },
+      "time_span": [
+        "1989-09-14",
+        "1997-05-01"
+      ],
+      "promo_share": 0.3236739931470526
+    }
+  },
+  "complete": true,
+  "peak_rss_gb": 0.97
+}

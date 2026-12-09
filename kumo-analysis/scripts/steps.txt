@@ -1,0 +1,22 @@
+# name | venv | command   (read by run_all.py; venv proj = project .venv, sdm = learning_kumo venv)
+relhm_churn_kumo     | proj | exp_relbench.py rel-hm user-churn --part kumo --ctx-sizes 1000,2500,5000
+relhm_churn_base     | proj | exp_relbench.py rel-hm user-churn --part baseline
+relhm_sales_kumo     | proj | exp_relbench.py rel-hm item-sales --part kumo --ctx-sizes 1000,5000
+relhm_sales_base     | proj | exp_relbench.py rel-hm item-sales --part baseline
+fresh_tabular        | proj | exp_fresh.py all
+fresh_kumo_forecast  | sdm  | exp_fresh_forecast.py
+amz_uchurn_kumo      | proj | exp_relbench.py rel-amazon user-churn --part kumo || ../.venv/bin/python exp_relbench.py rel-amazon user-churn --part kumo --max-history-years 4
+amz_uchurn_base      | proj | exp_relbench.py rel-amazon user-churn --part baseline
+amz_ultv_kumo        | proj | exp_relbench.py rel-amazon user-ltv --part kumo || ../.venv/bin/python exp_relbench.py rel-amazon user-ltv --part kumo --max-history-years 4
+amz_ultv_base        | proj | exp_relbench.py rel-amazon user-ltv --part baseline
+amz_ichurn_kumo      | proj | exp_relbench.py rel-amazon item-churn --part kumo || ../.venv/bin/python exp_relbench.py rel-amazon item-churn --part kumo --max-history-years 4
+amz_ichurn_base      | proj | exp_relbench.py rel-amazon item-churn --part baseline
+amz_iltv_kumo        | proj | exp_relbench.py rel-amazon item-ltv --part kumo || ../.venv/bin/python exp_relbench.py rel-amazon item-ltv --part kumo --max-history-years 4
+amz_iltv_base        | proj | exp_relbench.py rel-amazon item-ltv --part baseline
+dominicks_all | proj | exp_dominicks.py all
+dominicks_kumo_forecast | sdm | exp_dominicks_forecast.py
+relhm_recs | proj | exp_recs.py
+ar23_all | proj | exp_ar23.py all
+synerise_all | proj | exp_synerise.py all
+taobao_all | proj | exp_taobao.py all
+END

@@ -1,0 +1,89 @@
+{
+  "task": "Own-price elasticity from counterfactual re-scoring at 0.9x / 1.1x the posted price",
+  "rows": 1500,
+  "manifests": {
+    "Kumo Tabular": {
+      "model": "Kumo Tabular, hosted NIM nvidia/kumo-tabular",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-tabular/predictions",
+      "n_calls": 1,
+      "context_rows": 10000,
+      "predict_rows": 4500,
+      "n_feature_columns": 24,
+      "bytes_per_call_max": 2991590,
+      "bytes_measured": "estimate: JSON array encoding of the context and query frames",
+      "columns_sent": {
+        "STORE": "str",
+        "UPC": "str",
+        "brand": "str",
+        "size_oz": "float64",
+        "woy": "int64",
+        "price": "float64",
+        "price_per_oz": "float64",
+        "rel_price": "float64",
+        "promo": "int64",
+        "promo_type": "str",
+        "cat_min_ppo": "float64",
+        "cat_n_promo": "int64",
+        "lag1": "float64",
+        "lag2": "float64",
+        "lag4": "float64",
+        "mean8": "float64",
+        "mean26": "float64",
+        "price_lag1": "float64",
+        "income": "float32",
+        "educ": "float32",
+        "ethnic": "float32",
+        "hsizeavg": "float32",
+        "age60": "float32",
+        "density": "float32"
+      },
+      "api_s": 4.0,
+      "rows_scored": 4500,
+      "task": "regression",
+      "labeled_examples": 10000
+    }
+  },
+  "by_model": {
+    "Kumo Tabular": {
+      "median_elasticity": -1.8349778142835262,
+      "share_wrong_sign": 0.03333333333333333,
+      "share_flat": 0.01,
+      "median_by_brand": {
+        "Dominick's (HH)": -2.064,
+        "Minute Maid": -1.626,
+        "Tree Fresh": -1.706,
+        "Tropicana": -1.891
+      }
+    },
+    "LightGBM": {
+      "median_elasticity": -1.6317183918546043,
+      "share_wrong_sign": 0.04933333333333333,
+      "share_flat": 0.08133333333333333,
+      "median_by_brand": {
+        "Dominick's (HH)": -2.101,
+        "Minute Maid": -1.45,
+        "Tree Fresh": -1.658,
+        "Tropicana": -1.544
+      }
+    },
+    "Log-log ridge": {
+      "median_elasticity": -5.527984609736837,
+      "share_wrong_sign": 0.0,
+      "share_flat": 0.0,
+      "median_by_brand": {
+        "Dominick's (HH)": -4.536,
+        "Minute Maid": -5.768,
+        "Tree Fresh": -6.174,
+        "Tropicana": -5.642
+      }
+    }
+  },
+  "loglog_coefficients": {
+    "Dominick's (HH)": 1.2405719665844148,
+    "Minute Maid": 0.3380569332164912,
+    "Tree Fresh": 0.08829293804070673,
+    "Tropicana": 0.05589650653800832
+  },
+  "complete": true,
+  "peak_rss_gb": 0.63
+}

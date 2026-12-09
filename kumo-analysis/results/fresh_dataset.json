@@ -1,0 +1,36 @@
+{
+  "dataset_profile": {
+    "tables": [
+      {
+        "table": "train (daily rows, 24 hourly values each)",
+        "rows": 4500000,
+        "columns": 3,
+        "disk_mb": 106.4,
+        "time_span": [
+          "2024-03-28",
+          "2024-06-25"
+        ],
+        "series": 50000
+      },
+      {
+        "table": "eval",
+        "rows": 350000,
+        "columns": 3,
+        "disk_mb": 8.4,
+        "time_span": [
+          "2024-06-26",
+          "2024-07-02"
+        ]
+      }
+    ],
+    "subset": {
+      "test_series": 500,
+      "train_series_for_examples": 4000,
+      "selection": "random store-product series, numpy seed 0",
+      "test_rows_train_window": 45000,
+      "train_rows_train_window": 360000
+    }
+  },
+  "complete": true,
+  "peak_rss_gb": 7.48
+}

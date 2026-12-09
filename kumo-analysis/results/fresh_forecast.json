@@ -1,0 +1,94 @@
+{
+  "task": "7-day-ahead daily sales per store-product, origin = last training day",
+  "n_series": 500,
+  "n_rows": 3500,
+  "instock_share": 0.6085714285714285,
+  "lightgbm_setup": {
+    "train_rows": 140000,
+    "n_features": 30
+  },
+  "manifests": {
+    "Kumo Tabular (10k context rows)": {
+      "model": "Kumo Tabular, hosted NIM nvidia/kumo-tabular",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-tabular/predictions",
+      "n_calls": 1,
+      "context_rows": 10000,
+      "predict_rows": 3500,
+      "n_feature_columns": 30,
+      "bytes_per_call_max": 2392185,
+      "bytes_measured": "estimate: JSON array encoding of the context and query frames",
+      "columns_sent": {
+        "city_id": "str",
+        "store_id": "str",
+        "management_group_id": "str",
+        "first_category_id": "str",
+        "second_category_id": "str",
+        "third_category_id": "str",
+        "product_id": "str",
+        "h": "int64",
+        "dow": "int32",
+        "discount": "float64",
+        "holiday_flag": "int32",
+        "activity_flag": "int32",
+        "precpt": "float64",
+        "avg_temperature": "float64",
+        "avg_humidity": "float64",
+        "avg_wind_level": "float64",
+        "lag1": "float64",
+        "lag2": "float64",
+        "lag3": "float64",
+        "lag4": "float64",
+        "lag5": "float64",
+        "lag6": "float64",
+        "lag7": "float64",
+        "mean7": "float64",
+        "mean14": "float64",
+        "mean28": "float64",
+        "std28": "float64",
+        "stockout_hours_7d": "float64",
+        "mean28_instock": "float64",
+        "same_dow_mean4": "float64"
+      },
+      "api_s": 10.2,
+      "rows_scored": 3500,
+      "task": "regression",
+      "labeled_examples": 10000,
+      "labeled_examples_from": "5 weekly forecast origins on 4,000 other series",
+      "context_window": "10,000 labeled rows (features at origin + known future discount/promo/weather)"
+    }
+  },
+  "models": {
+    "Seasonal naive (same weekday last week)": {
+      "wape_all": 0.43272382254457165,
+      "bias_all": -0.010726122924233554,
+      "wape_instock_days": 0.4172535042330221,
+      "bias_instock_days": -0.020944986640945223
+    },
+    "Mean of last 7 days": {
+      "wape_all": 0.37448096763712546,
+      "bias_all": -0.010726122924233536,
+      "wape_instock_days": 0.33907576846162035,
+      "bias_instock_days": -0.027260674646111288
+    },
+    "Mean of last 28 in-stock days": {
+      "wape_all": 0.405641284979085,
+      "bias_all": -0.06808900646830278,
+      "wape_instock_days": 0.3584735889892178,
+      "bias_instock_days": -0.09263696027175747
+    },
+    "LightGBM (global, L1)": {
+      "wape_all": 0.3437262966391701,
+      "bias_all": -0.08653808097364601,
+      "wape_instock_days": 0.31875370848911055,
+      "bias_instock_days": -0.11552645528997488
+    },
+    "Kumo Tabular (10k context rows)": {
+      "wape_all": 0.34750060304475855,
+      "bias_all": -0.06931439914168387,
+      "wape_instock_days": 0.32487768368566794,
+      "bias_instock_days": -0.09503592963835474
+    }
+  },
+  "complete": true,
+  "peak_rss_gb": 7.48
+}

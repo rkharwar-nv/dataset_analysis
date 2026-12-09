@@ -1,0 +1,42 @@
+{
+  "models": {
+    "Kumo Forecast (+ price history)": {
+      "wape": 1.3086206702370304,
+      "bias": 0.587046087437778,
+      "wape_promo_weeks": 0.6407090748758375,
+      "wape_regular_weeks": 1.9144876937836157,
+      "n": 2185,
+      "n_promo": 507
+    },
+    "Kumo Forecast (units history only)": {
+      "wape": 1.3362541058005426,
+      "bias": 0.6013579633703615,
+      "wape_promo_weeks": 0.6503321726670289,
+      "wape_regular_weeks": 1.958458425802183,
+      "n": 2185,
+      "n_promo": 507
+    }
+  },
+  "manifests": {
+    "Kumo Forecast (+ price history)": {
+      "model": "Kumo Forecast, local SDM on CPU, weights nvidia/Kumo-Forecast (cross-channel checkpoint)",
+      "endpoint": "none (not hosted on build.nvidia.com)",
+      "context_window": "512 weekly steps: 347 observed weeks left-padded with 165 NaN steps; 12-step horizon",
+      "series": 186,
+      "future_covariates": "not supported (planned prices/promos unused)",
+      "historical_covariates": "own price",
+      "wall_s_both_variants": 258.3
+    },
+    "Kumo Forecast (units history only)": {
+      "model": "Kumo Forecast, local SDM on CPU, weights nvidia/Kumo-Forecast (cross-channel checkpoint)",
+      "endpoint": "none (not hosted on build.nvidia.com)",
+      "context_window": "512 weekly steps: 347 observed weeks left-padded with 165 NaN steps; 12-step horizon",
+      "series": 186,
+      "future_covariates": "not supported (planned prices/promos unused)",
+      "historical_covariates": "none",
+      "wall_s_both_variants": 258.3
+    }
+  },
+  "complete": true,
+  "peak_rss_gb": 2.18
+}

@@ -1,0 +1,209 @@
+{
+  "task": {
+    "name": "churn_14d",
+    "kind": "binary_classification",
+    "entity": "client",
+    "definition": "no purchase in the 14 days after the anchor, among clients who bought in the prior 90 days",
+    "context_anchor": "2022-10-27",
+    "query_anchor": "2022-11-10",
+    "query_labels": "official challenge target window 2022-11-10..23",
+    "eligible_ctx": 17532,
+    "eligible_test": 17924,
+    "test_rows_sampled": 10000,
+    "ctx_positive_rate": 0.9263333333333333
+  },
+  "relational_tables": {
+    "client": {
+      "table": "client",
+      "rows": 50000,
+      "columns": 1
+    },
+    "product": {
+      "table": "product",
+      "rows": 89287,
+      "columns": 3
+    },
+    "product_buy": {
+      "table": "product_buy",
+      "rows": 64777,
+      "columns": 4
+    },
+    "add_to_cart": {
+      "table": "add_to_cart",
+      "rows": 138881,
+      "columns": 4
+    },
+    "remove_from_cart": {
+      "table": "remove_from_cart",
+      "rows": 61877,
+      "columns": 4
+    }
+  },
+  "models": {
+    "Kumo Relational (ctx=3000)": {
+      "auroc": 0.6905144529369635,
+      "auroc_ci": [
+        0.6743355966226979,
+        0.7074834049286048
+      ],
+      "auprc": 0.9402419111632344,
+      "base_rate": 0.8932,
+      "n": 10000
+    },
+    "LightGBM + RFM features": {
+      "auroc": 0.6826148796315399,
+      "auroc_ci": [
+        0.6669501903767547,
+        0.7024887356515914
+      ],
+      "auprc": 0.939671578729718,
+      "base_rate": 0.8932,
+      "n": 10000
+    },
+    "LightGBM + RFM, 3000 rows": {
+      "auroc": 0.694435988265899,
+      "auroc_ci": [
+        0.6748465036298029,
+        0.7113969689315136
+      ],
+      "auprc": 0.9419957813986215,
+      "base_rate": 0.8932,
+      "n": 10000
+    },
+    "Recency only (days since last buy)": {
+      "auroc": 0.6466219593398982,
+      "auroc_ci": [
+        0.6318692181354056,
+        0.6647826962566803
+      ],
+      "auprc": 0.9322856180471399,
+      "base_rate": 0.8932,
+      "n": 10000
+    }
+  },
+  "manifests": {
+    "Kumo Relational (ctx=3000)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 4,
+      "bytes_per_call_max": 4204930,
+      "bytes_total": 15233136,
+      "first_call": {
+        "bytes": 4064792,
+        "context_rows": {
+          "instance_table": 3000,
+          "client": 3000,
+          "product": 10957,
+          "product_buy": 7630,
+          "add_to_cart": 11009,
+          "remove_from_cart": 4996
+        },
+        "predict_rows": {
+          "instance_table": 3000,
+          "client": 3000,
+          "product": 11242,
+          "product_buy": 8078,
+          "add_to_cart": 11224,
+          "remove_from_cart": 5290
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "classification",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "class_shuffle": false
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "categorical"
+        },
+        "client": {
+          "instance_id": "ID",
+          "client_id": null
+        },
+        "product": {
+          "instance_id": "ID",
+          "sku": null,
+          "category": "categorical",
+          "price": "categorical"
+        },
+        "product_buy": {
+          "instance_id": "ID",
+          "product_buy_id": null,
+          "client_id": "ID",
+          "timestamp": "timestamp",
+          "sku": "ID"
+        },
+        "add_to_cart": {
+          "instance_id": "ID",
+          "add_to_cart_id": null,
+          "client_id": "ID",
+          "timestamp": "timestamp",
+          "sku": "ID"
+        },
+        "remove_from_cart": {
+          "instance_id": "ID",
+          "remove_from_cart_id": null,
+          "client_id": "ID",
+          "timestamp": "timestamp",
+          "sku": "ID"
+        }
+      },
+      "prepare_s": 2.0,
+      "api_s": 15.1,
+      "rows_per_call": 3000,
+      "labeled_examples": 3000,
+      "rows_scored": 10000,
+      "num_neighbors": [
+        32,
+        1
+      ]
+    }
+  },
+  "lightgbm_setup": {
+    "train_rows": 35005,
+    "train_anchors": [
+      "2022-10-13",
+      "2022-10-27"
+    ],
+    "features": [
+      "cnt_7d",
+      "sum_price_7d",
+      "mean_price_7d",
+      "cnt_30d",
+      "sum_price_30d",
+      "mean_price_30d",
+      "cnt_90d",
+      "sum_price_90d",
+      "mean_price_90d",
+      "cnt_365d",
+      "sum_price_365d",
+      "mean_price_365d",
+      "cnt_all",
+      "days_since_last",
+      "days_since_first",
+      "add_to_cart_cnt_7d",
+      "add_to_cart_cnt_30d",
+      "add_to_cart_cnt_90d",
+      "add_to_cart_cnt_365d",
+      "add_to_cart_cnt_all",
+      "add_to_cart_days_since_last",
+      "add_to_cart_days_since_first",
+      "remove_from_cart_cnt_7d",
+      "remove_from_cart_cnt_30d",
+      "remove_from_cart_cnt_90d",
+      "remove_from_cart_cnt_365d",
+      "remove_from_cart_cnt_all",
+      "remove_from_cart_days_since_last",
+      "remove_from_cart_days_since_first"
+    ]
+  },
+  "complete": true,
+  "peak_rss_gb": 0.65
+}

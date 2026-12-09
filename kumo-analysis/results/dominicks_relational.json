@@ -1,0 +1,146 @@
+{
+  "models": {
+    "Kumo Relational (raw tables, 1.5k context)": {
+      "wape": 0.6127048430843597,
+      "bias": -0.41325880266726406,
+      "wape_promo_weeks": 0.6819321297823638,
+      "wape_regular_weeks": 0.47414500173566776,
+      "n": 8000,
+      "n_promo": 2195
+    }
+  },
+  "manifests": {
+    "Kumo Relational (raw tables, 1.5k context)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 4,
+      "bytes_per_call_max": 23783027,
+      "bytes_total": 95105754,
+      "first_call": {
+        "bytes": 23773806,
+        "context_rows": {
+          "instance_table": 1500,
+          "store": 1500,
+          "product": 1500,
+          "series": 1500,
+          "offer": 48000,
+          "sales": 48000
+        },
+        "predict_rows": {
+          "instance_table": 2000,
+          "store": 2000,
+          "product": 2000,
+          "series": 2000,
+          "offer": 64000,
+          "sales": 64000
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "regression",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "target_transforms": [
+          "quantile"
+        ],
+        "output_type": "median"
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "numerical"
+        },
+        "store": {
+          "instance_id": "ID",
+          "STORE": null,
+          "income": "numerical",
+          "educ": "numerical",
+          "ethnic": "numerical",
+          "hsizeavg": "numerical",
+          "age60": "numerical",
+          "density": "numerical",
+          "zone": "numerical"
+        },
+        "product": {
+          "instance_id": "ID",
+          "UPC": null,
+          "brand": "categorical",
+          "size_oz": "numerical"
+        },
+        "series": {
+          "instance_id": "ID",
+          "series": null,
+          "STORE": "ID",
+          "UPC": "ID"
+        },
+        "offer": {
+          "instance_id": "ID",
+          "offer_id": null,
+          "series": "ID",
+          "week_date": "timestamp",
+          "price": "numerical",
+          "price_per_oz": "numerical",
+          "promo": "numerical",
+          "promo_type": "categorical",
+          "rel_price": "numerical",
+          "cat_min_ppo": "numerical",
+          "cat_n_promo": "numerical",
+          "woy": "numerical"
+        },
+        "sales": {
+          "instance_id": "ID",
+          "sale_id": null,
+          "series": "ID",
+          "MOVE": "numerical",
+          "price": "numerical",
+          "promo": "numerical",
+          "known_at": "timestamp"
+        }
+      },
+      "prepare_s": 5.3,
+      "api_s": 63.2,
+      "rows_per_call": 2000,
+      "labeled_examples": 1500,
+      "rows_scored": 8000,
+      "num_neighbors": [
+        1,
+        32
+      ],
+      "labeled_examples_from": "random store-UPC-weeks, weeks 248-347",
+      "leakage_guard": "sales rows become visible 6 days after week start, so a row's own week is never seen"
+    }
+  },
+  "relational_tables": {
+    "store": {
+      "table": "store",
+      "rows": 107,
+      "columns": 8
+    },
+    "product": {
+      "table": "product",
+      "rows": 12,
+      "columns": 3
+    },
+    "series": {
+      "table": "series",
+      "rows": 1032,
+      "columns": 3
+    },
+    "offer": {
+      "table": "offer",
+      "rows": 240182,
+      "columns": 11
+    },
+    "sales": {
+      "table": "sales",
+      "rows": 240182,
+      "columns": 6
+    }
+  },
+  "complete": true,
+  "peak_rss_gb": 2.35
+}

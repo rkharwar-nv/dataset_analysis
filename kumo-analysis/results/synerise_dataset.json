@@ -1,0 +1,39 @@
+{
+  "dataset_profile": {
+    "source": "Synerise RecSys Challenge 2025 (anonymised online retailer), events 2022-06-23..2022-11-09, official target window 2022-11-10..23",
+    "clients_total_relevant": 1000000,
+    "clients_sampled": 50000,
+    "events": {
+      "product_buy": {
+        "rows": 1775394,
+        "disk_mb": 22.6,
+        "rows_sampled_clients": 64777
+      },
+      "add_to_cart": {
+        "rows": 5674064,
+        "disk_mb": 68.9,
+        "rows_sampled_clients": 138881
+      },
+      "remove_from_cart": {
+        "rows": 1937170,
+        "disk_mb": 25.3,
+        "rows_sampled_clients": 61877
+      },
+      "page_visit": {
+        "rows": 156032014,
+        "disk_mb": 1185.9
+      },
+      "search_query": {
+        "rows": 10218831,
+        "disk_mb": 309.9
+      }
+    },
+    "products_total": 1260365,
+    "products_touched_by_sample": 89287,
+    "target_rows_total": 248059,
+    "price_note": "price is an anonymised bucket 0-99",
+    "left_out": "page_visit, search_query"
+  },
+  "complete": true,
+  "peak_rss_gb": 0.51
+}

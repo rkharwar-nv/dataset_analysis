@@ -278,6 +278,7 @@ For Kaggle, BigQuery and UCI sources, see [`scripts/fetch_samples.py`](scripts/f
 | [`scripts/`](scripts/) | `fetch_samples.py`: downloads open datasets, prints access steps for gated ones |
 | [`scorecards/`](scorecards/) | Metric definitions: RFM, delivery SLA, promo lift, forecast accuracy |
 | [`regulatory/`](regulatory/data-privacy-reference.md) | Privacy regulations (GDPR, CCPA, LGPD, PCI-DSS) and per-dataset license / PII notes |
+| [`kumo-analysis/`](kumo-analysis/README.md) | NVIDIA Kumo tested on 7 retail datasets and 19 business questions: reports, charts, code and results (no data, no keys) |
 
 ## Licensing
 

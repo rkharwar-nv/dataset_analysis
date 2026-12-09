@@ -1,0 +1,380 @@
+{
+  "task": "rel-hm/item-sales",
+  "task_definition": "Sum of an article's sales (price) over the next 7 days.",
+  "kind": "regression",
+  "metric": "MAE",
+  "split": {
+    "train_rows": 5488184,
+    "val_rows": 105542,
+    "test_rows": 105542,
+    "train_span": [
+      "2019-09-09",
+      "2020-08-31"
+    ],
+    "test_anchor": "2020-09-14",
+    "test_sample_rows": 10000,
+    "test_sample_seed": 0
+  },
+  "published_full_test": {
+    "Global median": 0.076,
+    "LightGBM": 0.076,
+    "RDL (GNN)": 0.056
+  },
+  "dataset_profile": {
+    "tables": [
+      {
+        "table": "transactions",
+        "rows": 15453651,
+        "columns": 5,
+        "disk_mb": 91.6,
+        "time_span": [
+          "2019-09-07",
+          "2020-09-22"
+        ],
+        "rows_in_source": 15453651,
+        "columns_in_source": 5
+      },
+      {
+        "table": "article",
+        "rows": 105542,
+        "columns": 14,
+        "disk_mb": 6.3,
+        "rows_in_source": 105542,
+        "columns_in_source": 25
+      },
+      {
+        "table": "customer",
+        "rows": 1371980,
+        "columns": 7,
+        "disk_mb": 89.8,
+        "rows_in_source": 1371980,
+        "columns_in_source": 7
+      }
+    ],
+    "columns_dropped": {
+      "transactions": [],
+      "article": [
+        "colour_group_name",
+        "department_name",
+        "garment_group_name",
+        "graphical_appearance_name",
+        "index_group_name",
+        "index_name",
+        "perceived_colour_master_name",
+        "perceived_colour_value_name",
+        "product_code",
+        "product_type_name",
+        "section_name"
+      ],
+      "customer": []
+    },
+    "relationships": [
+      "transactions.customer_id -> customer",
+      "transactions.article_id -> article"
+    ],
+    "max_history_years": null
+  },
+  "models": {
+    "Kumo Relational (ctx=1000)": {
+      "mae": 0.06964100236170279,
+      "mae_ci": [
+        0.060967149871834186,
+        0.07896919772160826
+      ],
+      "rmse": 0.49852548328889185,
+      "wape": 0.9948494696329039,
+      "n": 10000
+    },
+    "Kumo Relational (ctx=5000)": {
+      "mae": 0.07110828918583473,
+      "mae_ci": [
+        0.06249787535314159,
+        0.08049199288795296
+      ],
+      "rmse": 0.49731099404215606,
+      "wape": 1.015810246607443,
+      "n": 10000
+    },
+    "Global median (train)": {
+      "mae": 0.070001547457627,
+      "mae_ci": [
+        0.0613678368220338,
+        0.0795799551694914
+      ],
+      "rmse": 0.5007591675149852,
+      "wape": 1.0,
+      "n": 10000
+    },
+    "Global mean (train)": {
+      "mae": 0.12789920678783614,
+      "mae_ci": [
+        0.11934549429292066,
+        0.13697101163550754
+      ],
+      "rmse": 0.49587810248132913,
+      "wape": 1.8270911348817747,
+      "n": 10000
+    },
+    "LightGBM + RFM features": {
+      "mae": 0.03355818026331401,
+      "mae_ci": [
+        0.028998177666006552,
+        0.03877233297539624
+      ],
+      "rmse": 0.2808976966894128,
+      "wape": 0.47939197749345874,
+      "n": 10000
+    }
+  },
+  "manifests": {
+    "Kumo Relational (ctx=1000)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 2,
+      "bytes_per_call_max": 16311292,
+      "bytes_total": 20903601,
+      "first_call": {
+        "bytes": 16311292,
+        "context_rows": {
+          "instance_table": 1000,
+          "transactions": 4740,
+          "article": 1000,
+          "customer": 4418
+        },
+        "predict_rows": {
+          "instance_table": 8000,
+          "transactions": 108641,
+          "article": 8000,
+          "customer": 100618
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "regression",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "target_transforms": [
+          "quantile"
+        ],
+        "output_type": "median"
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "numerical"
+        },
+        "transactions": {
+          "instance_id": "ID",
+          "__node_id": "ID",
+          "t_dat": "timestamp",
+          "customer_id": "ID",
+          "article_id": "ID",
+          "price": "numerical",
+          "sales_channel_id": "numerical"
+        },
+        "article": {
+          "instance_id": "ID",
+          "article_id": null,
+          "product_type_no": "numerical",
+          "product_group_name": "categorical",
+          "graphical_appearance_no": "numerical",
+          "colour_group_code": "numerical",
+          "perceived_colour_value_id": "numerical",
+          "perceived_colour_master_id": "numerical",
+          "department_no": "numerical",
+          "index_code": "categorical",
+          "index_group_no": "numerical",
+          "section_no": "numerical",
+          "garment_group_no": "numerical"
+        },
+        "customer": {
+          "instance_id": "ID",
+          "customer_id": null,
+          "FN": "numerical",
+          "Active": "numerical",
+          "club_member_status": "categorical",
+          "fashion_news_frequency": "categorical",
+          "age": "numerical"
+        }
+      },
+      "prepare_s": 26.2,
+      "api_s": 14.1,
+      "rows_per_call": 8000,
+      "labeled_examples": 1000,
+      "rows_scored": 10000,
+      "num_neighbors": "client default (2 hops)",
+      "labeled_examples_span": [
+        "2020-09-07",
+        "2020-09-07"
+      ],
+      "labeled_examples_target": {
+        "mean": 0.0023207966101694887,
+        "median": 0.0
+      }
+    },
+    "Kumo Relational (ctx=5000)": {
+      "model": "Kumo Relational, hosted NIM nvidia/kumo-relational (release 1.0.0)",
+      "endpoint": "https://ai.api.nvidia.com/v1/structured-data/nvidia/kumo-relational/predictions",
+      "n_calls": 3,
+      "bytes_per_call_max": 19919240,
+      "bytes_total": 52448128,
+      "first_call": {
+        "bytes": 19469270,
+        "context_rows": {
+          "instance_table": 5000,
+          "transactions": 46868,
+          "article": 5000,
+          "customer": 43092
+        },
+        "predict_rows": {
+          "instance_table": 4000,
+          "transactions": 90416,
+          "article": 4000,
+          "customer": 82609
+        }
+      },
+      "bytes_measured": "JSON size of the encoded request envelope",
+      "inference": {
+        "kind": "regression",
+        "num_estimators": 1,
+        "column_shuffle": false,
+        "category_shuffle": false,
+        "hop_shuffle": false,
+        "target_transforms": [
+          "quantile"
+        ],
+        "output_type": "median"
+      },
+      "columns_sent": {
+        "instance_table": {
+          "instance_id": "ID",
+          "__kumo_entity_ref_0": "ID",
+          "__kumo_anchor_time": "timestamp",
+          "TARGET": "numerical"
+        },
+        "transactions": {
+          "instance_id": "ID",
+          "__node_id": "ID",
+          "t_dat": "timestamp",
+          "customer_id": "ID",
+          "article_id": "ID",
+          "price": "numerical",
+          "sales_channel_id": "numerical"
+        },
+        "article": {
+          "instance_id": "ID",
+          "article_id": null,
+          "product_type_no": "numerical",
+          "product_group_name": "categorical",
+          "graphical_appearance_no": "numerical",
+          "colour_group_code": "numerical",
+          "perceived_colour_value_id": "numerical",
+          "perceived_colour_master_id": "numerical",
+          "department_no": "numerical",
+          "index_code": "categorical",
+          "index_group_no": "numerical",
+          "section_no": "numerical",
+          "garment_group_no": "numerical"
+        },
+        "customer": {
+          "instance_id": "ID",
+          "customer_id": null,
+          "FN": "numerical",
+          "Active": "numerical",
+          "club_member_status": "categorical",
+          "fashion_news_frequency": "categorical",
+          "age": "numerical"
+        }
+      },
+      "prepare_s": 19.8,
+      "api_s": 29.4,
+      "rows_per_call": 4000,
+      "labeled_examples": 5000,
+      "rows_scored": 10000,
+      "num_neighbors": "client default (2 hops)",
+      "labeled_examples_span": [
+        "2020-09-07",
+        "2020-09-07"
+      ],
+      "labeled_examples_target": {
+        "mean": 0.007272796610169481,
+        "median": 0.0
+      }
+    }
+  },
+  "kumo_done": true,
+  "kumo_peak_rss_gb": 6.06,
+  "lightgbm_setup": {
+    "train_rows": 300000,
+    "train_anchors": [
+      "2020-07-20",
+      "2020-07-27",
+      "2020-08-03",
+      "2020-08-10",
+      "2020-08-17",
+      "2020-08-24",
+      "2020-08-31",
+      "2020-09-07"
+    ],
+    "n_features": 37,
+    "features": [
+      "cnt_7d",
+      "sum_price_7d",
+      "mean_price_7d",
+      "cnt_30d",
+      "sum_price_30d",
+      "mean_price_30d",
+      "cnt_90d",
+      "sum_price_90d",
+      "mean_price_90d",
+      "cnt_365d",
+      "sum_price_365d",
+      "mean_price_365d",
+      "cnt_all",
+      "days_since_last",
+      "days_since_first",
+      "product_code",
+      "product_type_no",
+      "product_type_name",
+      "product_group_name",
+      "graphical_appearance_no",
+      "graphical_appearance_name",
+      "colour_group_code",
+      "colour_group_name",
+      "perceived_colour_value_id",
+      "perceived_colour_value_name",
+      "perceived_colour_master_id",
+      "perceived_colour_master_name",
+      "department_no",
+      "department_name",
+      "index_code",
+      "index_name",
+      "index_group_no",
+      "index_group_name",
+      "section_no",
+      "section_name",
+      "garment_group_no",
+      "garment_group_name"
+    ],
+    "wall_s": 22.0,
+    "top_features": {
+      "department_name": 6540,
+      "product_type_name": 4201,
+      "colour_group_name": 2972,
+      "product_code": 2044,
+      "section_name": 1980,
+      "days_since_last": 1747,
+      "sum_price_30d": 1085,
+      "sum_price_90d": 1032,
+      "days_since_first": 965,
+      "mean_price_365d": 729
+    }
+  },
+  "baseline_done": true,
+  "complete": true,
+  "peak_rss_gb": 2.38
+}
