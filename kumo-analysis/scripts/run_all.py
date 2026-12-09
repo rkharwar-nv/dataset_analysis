@@ -22,8 +22,8 @@ STEPS = ROOT / "scripts" / "steps.txt"
 DONE = ROOT / "results" / ".done"
 LOGS = ROOT / "results" / "logs"
 STATUS = ROOT / "results" / "STATUS.md"
-VENVS = {"proj": ROOT / ".venv" / "bin" / "python",
-         "sdm": Path.home() / "learning_kumo" / ".venv" / "bin" / "python"}
+VENVS = {"proj": os.environ.get("KUMO_PYTHON", str(ROOT / ".venv" / "bin" / "python")),
+         "sdm": os.environ.get("KUMO_FORECAST_PYTHON", str(Path.home() / "learning_kumo" / ".venv" / "bin" / "python"))}
 DONE.mkdir(parents=True, exist_ok=True)
 LOGS.mkdir(parents=True, exist_ok=True)
 
@@ -33,7 +33,11 @@ started = time.time()
 
 def env_with_key() -> dict:
     env = dict(os.environ)
-    for line in (Path.home() / ".env").read_text().splitlines():
+    env_file = Path.home() / ".env"
+    if env.get("BUILD_NVIDIA_API_KEY") or not env_file.exists():
+        env["PYTHONUNBUFFERED"] = "1"
+        return env
+    for line in env_file.read_text().splitlines():
         line = line.strip()
         if line.startswith("export BUILD_NVIDIA_API_KEY="):
             env["BUILD_NVIDIA_API_KEY"] = line.split("=", 1)[1].strip().strip('"').strip("'")

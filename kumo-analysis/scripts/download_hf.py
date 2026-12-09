@@ -32,8 +32,16 @@ FILES = {
     ],
 }
 
+REVISIONS = {
+    "Dingdong-Inc/FreshRetailNet-50K": "c374e85975c82816c495acfa904cc55ab14a47d3",
+    "stanford-star/relbench-v1": "21d7284df2a9621c71f21bc4a1a30b7e8effb8dd",
+    "McAuley-Lab/Amazon-Reviews-2023": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+    "TaoBao-MM/Taobao-MM": "f185841b6e9612edd06f5112e06416f1bdf6c6d0",
+}
+
 if __name__ == "__main__":
     for repo, files in FILES.items():
         for f in files:
-            p = hf_hub_download(repo, f, repo_type="dataset", local_dir=RAW / repo.split("/")[1])
+            p = hf_hub_download(repo, f, repo_type="dataset", revision=REVISIONS[repo],
+                                local_dir=RAW / repo.split("/")[1])
             print(repo, f, "->", p, flush=True)

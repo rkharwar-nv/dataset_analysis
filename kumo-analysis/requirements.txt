@@ -1,0 +1,13 @@
+# Main environment (Python 3.11): every script except the two Kumo Forecast ones.
+structured-data-models-client==2.0.0
+structured-data-models-api==2.0.0
+structured-data-models-connectors==2.0.0
+pandas==3.1.2
+numpy==2.4.6
+pyarrow==26.0.1
+duckdb==2.0.1
+lightgbm==4.7.0
+scikit-learn==1.9.1
+scipy==1.17.1
+matplotlib==3.11.2
+huggingface-hub==2.5.0

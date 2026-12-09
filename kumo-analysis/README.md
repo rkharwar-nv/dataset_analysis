@@ -34,6 +34,7 @@ This folder contains the reports, charts, code and result files. **It contains n
 | Exactly what each comparison model learned from | [`BASELINES.md`](BASELINES.md) | reference |
 | The raw numbers behind every table | [`results/`](results/) | reference |
 | How it was done, in code | [`scripts/`](scripts/) | reference |
+| To re-run everything yourself | [`REPRODUCE.md`](REPRODUCE.md) | 1.5–2 h compute |
 
 Suggested order: this README, then `REPORT_PLAIN.md`, then the sections of `REPORT.md` for the datasets you care about.
 
@@ -47,7 +48,8 @@ Suggested order: this README, then `REPORT_PLAIN.md`, then the sections of `REPO
 | `BASELINES.md` | For each question, what the LightGBM "expert team" model was trained on: rows, dates, every input in plain words, settings, and the rule of thumb used |
 | `figures/` | The 7 charts embedded in `REPORT.md` |
 | `results/` | One JSON file per experiment: scores for every model, what was sent in each Kumo request, dataset sizes and subsets |
-| `scripts/` | The experiment code, the report builder and the hand-written dataset sections (`report_datasets.md`) |
+| `scripts/` | The experiment code, data downloads, the report builder and the hand-written dataset sections (`report_datasets.md`) |
+| `REPRODUCE.md`, `requirements*.txt` | Step-by-step reproduction guide and pinned package versions |
 
 ---
 
@@ -297,27 +299,29 @@ The full tables, including amount questions and Kumo Forecast, are in `REPORT.md
 
 This is optional. The reports can be read without running anything.
 
-**Requirements.** Python 3.11 with `pandas`, `numpy`, `pyarrow`, `duckdb`, `lightgbm`, `scikit-learn`, `scipy`, `matplotlib`, `huggingface_hub`, and NVIDIA's [`structured-data-models-client`](https://github.com/NVIDIA/structured-data-models-client). Versions used: pandas 3.1, numpy 2.4, lightgbm 4.7, scikit-learn 1.9, client 2.0. Kumo Forecast was run with the same client's local model support, in a separate environment.
+**Everything needed to reproduce the results is in [`REPRODUCE.md`](REPRODUCE.md).** It covers:
 
-**API key.** Get a key from [build.nvidia.com](https://build.nvidia.com) and set it in your shell. Never commit it.
+- **Environments.** [`requirements.txt`](requirements.txt) and [`requirements-forecast.txt`](requirements-forecast.txt) pin the exact package versions, including NVIDIA's client and the Kumo Forecast commit.
+- **Data.**
+  - `scripts/download_hf.py` downloads the Hugging Face datasets at the exact versions used.
+  - `scripts/prefetch_relbench.py` downloads the RelBench tables.
+  - `scripts/fetch_manual_data.sh` downloads Dominick's and Synerise and checks them against the checksums of the files used here.
+- **Run order, time and memory** for each experiment. The full run is about 1.5–2 hours on a 4-core, 16 GB CPU machine, plus downloads.
+- **Comparing your numbers.** `scripts/compare_results.py` lists published and re-run scores side by side.
+- **What will match exactly and what may not.** Sampling and LightGBM are fixed by seeds. Hosted Kumo depends on the model version NVIDIA serves on the day.
 
-```bash
-export BUILD_NVIDIA_API_KEY=...   # your own key
-```
-
-**Data.** Scripts expect files under `data/raw/` next to `scripts/`.
-
-- `scripts/download_hf.py` fetches the Hugging Face datasets.
-- `scripts/prefetch_relbench.py` fetches the RelBench tables.
-- Dominick's and Synerise must be downloaded manually from their sites.
-
-**Run.**
+Quick version:
 
 ```bash
-cd scripts
-python exp_relbench.py rel-hm user-churn --ctx-sizes 1000,2500,5000   # one experiment
-python run_all.py                                                     # everything in steps.txt, in order
-python make_report.py                                                 # rebuild REPORT.md and figures/ from results/
+python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# plus the Kumo Forecast environment (.venv-forecast), see REPRODUCE.md step 1
+export BUILD_NVIDIA_API_KEY=...            # your own key; never commit it
+export KUMO_FORECAST_PYTHON=$PWD/.venv-forecast/bin/python
+.venv/bin/python scripts/download_hf.py && .venv/bin/python scripts/prefetch_relbench.py rel-hm rel-amazon && bash scripts/fetch_manual_data.sh
+mv results results_published               # otherwise every experiment skips itself as already done
+.venv/bin/python scripts/run_all.py        # all experiments, in order, resumable
+.venv/bin/python scripts/make_report.py    # rebuild REPORT.md and figures/
+.venv/bin/python scripts/compare_results.py results_published results
 ```
 
 `make_report.py` needs only `results/` and `scripts/report_datasets.md`. Without the local prediction files, it omits one diagnostic sentence about H&M article sales.
@@ -335,8 +339,10 @@ Script guide:
 | `exp_dominicks.py`, `exp_dominicks_forecast.py` | Orange juice demand, elasticity, 12-week horizon; Kumo Forecast |
 | `exp_fresh.py`, `exp_fresh_forecast.py` | FreshRetailNet forecast and shelf recovery; Kumo Forecast |
 | `run_all.py`, `steps.txt` | Runs experiments in sequence with resume support |
+| `compare_results.py` | Compares a re-run's scores with the published ones |
+| `download_hf.py`, `prefetch_relbench.py`, `fetch_manual_data.sh` | Data downloads, pinned and checksum-verified |
 | `make_report.py`, `report_datasets.md` | Builds `REPORT.md` and the charts |
-| `common.py`, `download_hf.py`, `prefetch_relbench.py`, `run_relbench_all.sh` | Data download and an earlier runner |
+| `common.py`, `run_relbench_all.sh` | Older helpers and an earlier runner, kept for reference |
 
 ---
 

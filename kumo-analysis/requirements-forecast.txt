@@ -1,0 +1,8 @@
+# Kumo Forecast environment (Python 3.11): exp_fresh_forecast.py and exp_dominicks_forecast.py.
+# Install torch first from the CPU index:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.0
+structured-data-models @ git+https://github.com/NVIDIA/structured-data-models@b780fc92b2cd50df5525575f0ddd1ae9038102bc
+pandas==3.1.0
+numpy==2.4.6
+pyarrow==26.0.0
+torchmetrics==1.9.0
