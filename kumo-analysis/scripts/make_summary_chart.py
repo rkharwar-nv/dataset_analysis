@@ -45,7 +45,7 @@ def panel(ax, items, scale, base, fmt, xlabel, title, xlim):
 fig, (a, b) = plt.subplots(2, 1, figsize=(8.5, 9.6), gridspec_kw={"height_ratios": [7, 4.4]})
 panel(a, YES_NO, 1, 0.5, lambda x: f"{x:.2f}",
       "Score (AUROC). Bars start at 0.5 = coin flip; 1.0 = perfect.  Longer bar is better.\n"
-      "A rule-of-thumb value of 0.50 means no sensible rule exists, so it was compared with a coin flip.",
+      "A rule-of-thumb value of 0.50 means no rule was built for that question, so it was compared with a coin flip.",
       "Yes/no questions: which customers or products will...", (0.5, 0.86))
 panel(b, DEMAND, 100, 0, lambda x: f"{int(x + 0.5)}%", "Average % error.  Shorter bar is better.",
       "Demand questions: how many units will sell?", (0, 130))

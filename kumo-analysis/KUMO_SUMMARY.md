@@ -16,13 +16,13 @@ Every question was answered three ways, and all three were scored on exactly the
 
 ### Rule of thumb: the minimum bar
 
-**What it is:** a one-line rule a business could apply in a spreadsheet, with no data science. We picked the most sensible rule for each question. For example:
+**What it is:** a one-line rule a business could apply in a spreadsheet, with no data science. The rules don't come with the datasets: we picked a common, sensible rule for each question. For example:
 
 - "The longer since a customer's last purchase, the more likely they've stopped buying."
 - "Next week's sales will match the average of the last 8 weeks."
 - "Recommend last week's best sellers."
 
-Where no sensible rule exists, as with H&M and Amazon customer churn, we compared against a coin flip.
+For three questions (H&M customer churn, Amazon customer churn and Amazon product churn) we did not build a rule, so the table shows 0.50, the score of a coin flip. A "days since last activity" rule would likely score higher there (it scored 0.65 on Synerise churn), so treat those 0.50s as a floor, not a real rule.
 
 **What it tells you:** if Kumo can't beat this, it adds no value.
 

@@ -28,7 +28,7 @@ This document lists, for every question, **what data each expert model learned f
   - Customer profile: age, club-member status, fashion-newsletter frequency, and the two newsletter/active flags.
 - **Most influential inputs:** customer tenure, average price paid over the last year, age, and recent spend.
 - **Settings:** binary classifier, 500 trees, learning rate 0.05, 63 leaves, 80% row and column sampling.
-- **Rule of thumb:** none suitable, so compared with a coin flip (0.5).
+- **Rule of thumb:** not built for this question, so compared with a coin flip (0.5). A "days since last purchase" rule would likely score higher.
 
 ### 2. H&M: how much will each product sell next week?
 *`relbench_rel-hm_item-sales.json`*
@@ -52,7 +52,7 @@ This document lists, for every question, **what data each expert model learned f
   - Product price, for the product questions.
 - **Most influential inputs:** tenure, total activity ever, days since last activity, and recent spend.
 - **Settings:** classifier for churn; absolute-error regression for spend and sales value; 500 trees as above.
-- **Rule of thumb:** coin flip for churn; the median value for spend and sales value.
+- **Rule of thumb:** the median value for spend and sales value. For churn, no rule was built, so it is compared with a coin flip (0.5); a "days since last review" rule would likely score higher.
 
 ### 7. Amazon Reviews 2023 (beauty): product review volume in the next 90 days
 *`ar23_volume.json`; code: `exp_ar23.py`*
